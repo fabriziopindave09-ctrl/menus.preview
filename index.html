@@ -12,7 +12,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Bebas+Neue&family=Caveat:wght@600;700&family=Cormorant+Garamond:wght@500;600;700&family=DM+Sans:wght@400;500;700&family=DM+Serif+Display&family=Fraunces:wght@600;700&family=Nunito:wght@400;600;700&family=Pacifico&family=Playfair+Display:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Quicksand:wght@500;700&family=Space+Grotesk:wght@400;500;700&family=Syne:wght@600;700;800&display=swap">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-<link rel="stylesheet" href="styles.css?v=3">
+<link rel="stylesheet" href="styles.css?v=5">
 </head>
 <body>
 
@@ -55,6 +55,7 @@
   </div>
   <div class="ps">
     <h2 data-i="s_bg">Fondo</h2>
+    <p class="h" data-i="s_bg_h"></p>
     <div class="bgs" id="bgs"></div>
   </div>
   <div class="ps">
@@ -104,12 +105,13 @@
     <h2 class="sh" data-i="pl_h">Planes</h2>
     <div class="plans">
       <article class="plan">
-        <h3 data-i="pl1_n"></h3><div class="pr" data-i="pl1_pr"></div>
-        <ul><li data-i="pl1_a"></li><li data-i="pl1_b"></li><li data-i="pl1_c"></li></ul>
+        <h3 data-i="pl1_n"></h3><div class="pr"><span data-i="pl1_pr"></span><small data-i="pl_mo"></small></div>
+        <ul><li data-i="pl1_a"></li><li data-i="pl1_b"></li><li data-i="pl1_c"></li><li data-i="pl1_d"></li><li data-i="pl1_e"></li></ul>
       </article>
       <article class="plan hot">
-        <h3 data-i="pl2_n"></h3><div class="pr" data-i="pl2_pr"></div>
-        <ul><li data-i="pl2_a"></li><li data-i="pl2_b"></li><li data-i="pl2_c"></li><li data-i="pl2_d"></li></ul>
+        <h3 data-i="pl2_n"></h3><div class="pr"><s class="old" data-i="pl2_old"></s> <span data-i="pl2_pr"></span><small data-i="pl_mo"></small></div>
+        <span class="off" data-i="pl2_off"></span>
+        <ul><li data-i="pl2_a"></li><li data-i="pl2_b"></li><li data-i="pl2_c"></li><li data-i="pl2_d"></li><li data-i="pl2_e"></li></ul>
       </article>
     </div>
     <p class="note" data-i="pl_note"></p>
@@ -164,9 +166,10 @@
 <dialog id="dlg" aria-label="Detalle"></dialog>
 <div class="toast" id="toast" role="status"><i id="ti" class="fas fa-check"></i><span id="tm"></span></div>
 
-<script src="data.js?v=2"></script>
+<script src="data.js?v=3"></script>
 <script src="qr.js?v=1"></script>
-<script src="script.js?v=3"></script>
+<script src="fx.js?v=1"></script>
+<script src="script.js?v=5"></script>
 <script src="sales.js?v=2"></script>
 </body>
 </html>

@@ -14,7 +14,7 @@ const I18N={es:{
   intro:'Probá cómo se vería la carta de tu cafetería o bar: cambiá el color, la tipografía y el fondo, y mirá el resultado en vivo. Después descargá el QR y el cartel para imprimir.',
   s_local:'Tu local',s_local_h:'Se ve en vivo en el menú. Si lo dejás vacío, se usa el del ejemplo.',f_name:'Nombre',f_tag:'Eslogan',f_city:'Ciudad',
   s_ex:'Ejemplo por rubro',s_ex_h:'Al elegir un rubro se carga un estilo sugerido. Después lo cambiás a gusto.',
-  s_color:'Color',s_font:'Tipografía',s_bg:'Fondo',s_lay:'Diseño de la carta',s_r:'Bordes',
+  s_color:'Color',s_font:'Tipografía',s_bg:'Fondo',s_bg_h:'El ★ marca los fondos animados.',s_lay:'Diseño de la carta',s_r:'Bordes',
   b_rand:'Sorprendeme',b_reset:'Empezar de nuevo',fab:'Personalizar',fab_done:'Listo',
   q_h:'Código QR de tu menú',q_p:'Al escanearlo, el celular abre este mismo menú con tus colores y tu tipografía.',q_url:'Dirección donde publicarás el menú',
   q_poster:'Cartel A4 con QR (PDF)',q_cards:'Tarjetas de mesa',q_menu:'Carta imprimible',q_open:'Ver menú público',q_copy:'Copiar link',
@@ -31,13 +31,13 @@ const I18N={es:{
   close:'Cerrar',png_ok:'QR descargado',
   poster_t:'Escaneá y mirá el menú',poster_s:'Apuntá la cámara de tu celular al código',cards_s:'Escaneá el menú',menu_t:'Carta',
   curname:{ARS:'pesos',USD:'dólares'},
-  cta:`Pedí tu menú`,sa_h:`Cómo conseguir tu menú`,st1_t:`Nos contás de tu local`,st1_p:`Completás el formulario con tus datos y un link a tu carta actual o a tu Instagram.`,st2_t:`Armamos tu menú`,st2_p:`Cargamos tus platos, precios y fotos con los colores y la tipografía que elegiste acá.`,st3_t:`Recibís el QR y los carteles`,st3_p:`Te entregamos el link del menú, el QR y los PDF listos para imprimir.`,pl_h:`Planes`,pl1_n:`Básico`,pl1_pr:`$ 00.000`,pl1_a:`Menú digital con tu diseño`,pl1_b:`QR en PNG y SVG`,pl1_c:`Hasta 30 platos`,pl2_n:`Completo`,pl2_pr:`$ 00.000`,pl2_a:`Todo lo del plan Básico`,pl2_b:`Cartel A4 y tarjetas de mesa en PDF`,pl2_c:`Platos ilimitados`,pl2_d:`Un cambio de precios por mes`,pl_note:`Pago único. Los valores finales te los confirmamos por WhatsApp o mail.`,fo_h:`Pedí tu menú`,fo_p:`Contanos de tu local y te respondemos por WhatsApp o mail.`,fo_local:`Nombre del local`,fo_rubro:`Rubro`,r_cafe:`Cafetería`,r_bar:`Bar`,r_resto:`Restaurante`,r_otro:`Otro`,fo_name:`Tu nombre`,fo_wa:`WhatsApp`,fo_mail:`Email (opcional)`,fo_city:`Ciudad`,fo_link:`Link a tu carta o Instagram`,fo_plan:`Plan`,fo_plan1:`Básico`,fo_plan2:`Completo`,fo_plan3:`Todavía no sé`,fo_msg:`Mensaje (opcional)`,fo_send:`Enviar solicitud`,fo_sending:`Enviando...`,fo_ok:`¡Listo! Recibimos tu solicitud y te contactamos pronto.`,fo_ko:`No se pudo enviar. Probá de nuevo o escribinos por WhatsApp.`,wa_btn:`Escribinos por WhatsApp`
+  cta:`Pedí tu menú`,sa_h:`Cómo conseguir tu menú`,st1_t:`Nos contás de tu local`,st1_p:`Completás el formulario con tus datos y un link a tu carta actual o a tu Instagram.`,st2_t:`Armamos tu menú`,st2_p:`Cargamos tus platos, precios y fotos con los colores y la tipografía que elegiste acá.`,st3_t:`Recibís el QR y los carteles`,st3_p:`Te entregamos el link del menú, el QR y los PDF listos para imprimir.`,pl_mo:`/mes`,pl2_old:`$ 150.000`,pl2_off:`20% de descuento en tu primera compra`,pl1_d:`Hosting y mantenimiento incluidos`,pl1_e:`1 actualización por mes`,pl2_e:`Hosting y mantenimiento incluidos`,pl_h:`Planes`,pl1_n:`Básico`,pl1_pr:`$ 80.000`,pl1_a:`Menú digital con tu diseño`,pl1_b:`QR en PNG y SVG`,pl1_c:`Hasta 30 platos`,pl2_n:`Completo`,pl2_pr:`$ 120.000`,pl2_a:`Todo lo del plan Básico`,pl2_b:`Cartel A4 y tarjetas de mesa en PDF`,pl2_c:`Platos ilimitados`,pl2_d:`Actualizaciones mensuales (hasta 4 por mes)`,pl_note:`Precios en pesos argentinos, por mes. Incluyen hosting, mantenimiento y actualización mensual de tu carta. El 20% de descuento es solo en tu primera compra; después el plan Completo vale $ 150.000 por mes.`,fo_h:`Pedí tu menú`,fo_p:`Contanos de tu local y te respondemos por WhatsApp o mail.`,fo_local:`Nombre del local`,fo_rubro:`Rubro`,r_cafe:`Cafetería`,r_bar:`Bar`,r_resto:`Restaurante`,r_otro:`Otro`,fo_name:`Tu nombre`,fo_wa:`WhatsApp`,fo_mail:`Email (opcional)`,fo_city:`Ciudad`,fo_link:`Link a tu carta o Instagram`,fo_plan:`Plan`,fo_plan1:`Básico`,fo_plan2:`Completo`,fo_plan3:`Todavía no sé`,fo_msg:`Mensaje (opcional)`,fo_send:`Enviar solicitud`,fo_sending:`Enviando...`,fo_ok:`¡Listo! Recibimos tu solicitud y te contactamos pronto.`,fo_ko:`No se pudo enviar. Probá de nuevo o escribinos por WhatsApp.`,wa_btn:`Escribinos por WhatsApp`
 },en:{
   brand:'Digital menu with QR',h1:'Your menu, one QR code away',
   intro:'Try how your café or bar menu would look: change the color, typeface and background, and see the result live. Then download the QR and the poster to print.',
   s_local:'Your venue',s_local_h:'Shown live in the menu. Leave it empty to use the sample one.',f_name:'Name',f_tag:'Tagline',f_city:'City',
   s_ex:'Sample by type',s_ex_h:'Picking a type loads a suggested style. Then change it however you like.',
-  s_color:'Color',s_font:'Typography',s_bg:'Background',s_lay:'Menu layout',s_r:'Corners',
+  s_color:'Color',s_font:'Typography',s_bg:'Background',s_bg_h:'The ★ marks the animated backgrounds.',s_lay:'Menu layout',s_r:'Corners',
   b_rand:'Surprise me',b_reset:'Start over',fab:'Customize',fab_done:'Done',
   q_h:'Your menu QR code',q_p:'When scanned, the phone opens this same menu with your colors and typeface.',q_url:'Address where you will publish the menu',
   q_poster:'A4 poster with QR (PDF)',q_cards:'Table cards',q_menu:'Printable menu',q_open:'View public menu',q_copy:'Copy link',
@@ -54,7 +54,7 @@ const I18N={es:{
   close:'Close',png_ok:'QR downloaded',
   poster_t:'Scan to see the menu',poster_s:'Point your phone camera at the code',cards_s:'Scan the menu',menu_t:'Menu',
   curname:{ARS:'pesos',USD:'dollars'},
-  cta:`Get your menu`,sa_h:`How to get your menu`,st1_t:`Tell us about your venue`,st1_p:`Fill in the form with your details and a link to your current menu or Instagram.`,st2_t:`We build your menu`,st2_p:`We add your dishes, prices and photos using the colors and typeface you picked here.`,st3_t:`You get the QR and posters`,st3_p:`We deliver the menu link, the QR and print-ready PDFs.`,pl_h:`Plans`,pl1_n:`Basic`,pl1_pr:`$ 00.000`,pl1_a:`Digital menu with your design`,pl1_b:`QR as PNG and SVG`,pl1_c:`Up to 30 dishes`,pl2_n:`Complete`,pl2_pr:`$ 00.000`,pl2_a:`Everything in Basic`,pl2_b:`A4 poster and table cards as PDF`,pl2_c:`Unlimited dishes`,pl2_d:`One price update per month`,pl_note:`One-time payment. We confirm final prices by WhatsApp or email.`,fo_h:`Get your menu`,fo_p:`Tell us about your venue and we will reply by WhatsApp or email.`,fo_local:`Venue name`,fo_rubro:`Type`,r_cafe:`Café`,r_bar:`Bar`,r_resto:`Restaurant`,r_otro:`Other`,fo_name:`Your name`,fo_wa:`WhatsApp`,fo_mail:`Email (optional)`,fo_city:`City`,fo_link:`Link to your menu or Instagram`,fo_plan:`Plan`,fo_plan1:`Basic`,fo_plan2:`Complete`,fo_plan3:`Not sure yet`,fo_msg:`Message (optional)`,fo_send:`Send request`,fo_sending:`Sending...`,fo_ok:`Done! We received your request and will contact you soon.`,fo_ko:`Could not send. Try again or message us on WhatsApp.`,wa_btn:`Message us on WhatsApp`
+  cta:`Get your menu`,sa_h:`How to get your menu`,st1_t:`Tell us about your venue`,st1_p:`Fill in the form with your details and a link to your current menu or Instagram.`,st2_t:`We build your menu`,st2_p:`We add your dishes, prices and photos using the colors and typeface you picked here.`,st3_t:`You get the QR and posters`,st3_p:`We deliver the menu link, the QR and print-ready PDFs.`,pl_mo:`/month`,pl2_old:`$ 150,000`,pl2_off:`20% off your first purchase`,pl1_d:`Hosting and maintenance included`,pl1_e:`1 update per month`,pl2_e:`Hosting and maintenance included`,pl_h:`Plans`,pl1_n:`Basic`,pl1_pr:`$ 80.000`,pl1_a:`Digital menu with your design`,pl1_b:`QR as PNG and SVG`,pl1_c:`Up to 30 dishes`,pl2_n:`Complete`,pl2_pr:`$ 120.000`,pl2_a:`Everything in Basic`,pl2_b:`A4 poster and table cards as PDF`,pl2_c:`Unlimited dishes`,pl2_d:`Monthly updates (up to 4 per month)`,pl_note:`Prices in Argentine pesos, per month. They include hosting, maintenance and a monthly update of your menu. The 20% discount applies to your first purchase only; after that the Complete plan is $ 150,000 per month.`,fo_h:`Get your menu`,fo_p:`Tell us about your venue and we will reply by WhatsApp or email.`,fo_local:`Venue name`,fo_rubro:`Type`,r_cafe:`Café`,r_bar:`Bar`,r_resto:`Restaurant`,r_otro:`Other`,fo_name:`Your name`,fo_wa:`WhatsApp`,fo_mail:`Email (optional)`,fo_city:`City`,fo_link:`Link to your menu or Instagram`,fo_plan:`Plan`,fo_plan1:`Basic`,fo_plan2:`Complete`,fo_plan3:`Not sure yet`,fo_msg:`Message (optional)`,fo_send:`Send request`,fo_sending:`Sending...`,fo_ok:`Done! We received your request and will contact you soon.`,fo_ko:`Could not send. Try again or message us on WhatsApp.`,wa_btn:`Message us on WhatsApp`
 }};
 
 // ---------- estado
@@ -123,7 +123,7 @@ function buildPanel(){
   $('#swatches').innerHTML=THEMES.map((t,i)=>`<button data-c="${i}" style="--c:${t.hex}"></button>`).join('');
   $('#modes').innerHTML='<button class="opt" data-d="l"></button><button class="opt" data-d="d"></button>';
   $('#fonts').innerHTML=FONTS.map((f,i)=>`<button data-t="${i}"><b style="font-family:${f.h}">Aa</b><small></small></button>`).join('');
-  $('#bgs').innerHTML=BGS.map((b,i)=>`<button data-b="${i}"><i data-bg="${b.id}"></i><span></span></button>`).join('');
+  $('#bgs').innerHTML=BGS.map((b,i)=>`<button data-b="${i}"><i data-bg="${b.id}"></i>${b.an?'<b class="an" title="Animado">★</b>':''}<span></span></button>`).join('');
   $('#lays').innerHTML=[0,1,2].map(i=>`<button class="opt" data-l="${i}"></button>`).join('');
   $('#radii').innerHTML=[0,1].map(i=>`<button class="opt" data-r="${i}"></button>`).join('');
 }
@@ -182,7 +182,7 @@ function renderMenu(){
   <nav class="tabs" id="tabs">${P.cats.map(c=>`<button data-tab="${c.id}">${esc(L(c.es,c.en))}</button>`).join('')}</nav>
   <div id="secs"></div>
   <footer class="foot"><b>${esc(name)}</b>${T('note')}${S.u==='USD'?'<br>'+T('rate')+RATE.toLocaleString('es-AR'):''}</footer>`;
-  renderSecs();syncPanel();
+  renderSecs();syncPanel();window.fxSync&&fxSync();
   sc.scrollTop=keep;
 }
 function renderSecs(){

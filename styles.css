@@ -279,3 +279,47 @@ dialog .x{position:absolute;top:10px;right:10px;z-index:3;width:36px;height:36px
 .site .fr a{text-decoration:none;font-weight:600}
 .site .fr a i{margin-right:5px}
 .site .fm{margin-top:6px}
+
+/* precios mensuales */
+.plan .pr small{font-size:.9rem;font-weight:500;color:var(--mut);margin-left:3px}
+.plan .pr .old{font-size:1rem;font-weight:500;color:var(--mut);margin-right:4px}
+.plan .off{display:inline-block;margin:-4px 0 10px;padding:3px 10px;border-radius:999px;background:var(--st);color:var(--on);font-size:.74rem;font-weight:700}
+
+/* ---------- fondos animados (fx.js) */
+.bgs button{position:relative}
+.bgs .an{position:absolute;top:-4px;right:-3px;width:16px;height:16px;display:grid;place-items:center;border-radius:50%;background:var(--st);color:var(--on);font-size:.55rem;line-height:1;z-index:2}
+.bgs i[data-bg=foco]{background-image:radial-gradient(circle at 60% 40%,color-mix(in srgb,var(--st) 45%,transparent),transparent 62%),linear-gradient(var(--pl) 1px,transparent 1px),linear-gradient(90deg,var(--pl) 1px,transparent 1px);background-size:100% 100%,10px 10px,10px 10px}
+.bgs i[data-bg=rain]{background-image:repeating-linear-gradient(90deg,color-mix(in srgb,var(--st) 55%,transparent) 0 2px,transparent 2px 7px);-webkit-mask:linear-gradient(180deg,#000,transparent);mask:linear-gradient(180deg,#000,transparent)}
+.bgs i[data-bg=aurora]{background-image:radial-gradient(60% 70% at 20% 30%,color-mix(in srgb,var(--st) 55%,transparent),transparent 70%),radial-gradient(55% 70% at 80% 70%,color-mix(in srgb,var(--st) 35%,transparent),transparent 70%)}
+.bgs i[data-bg=draw]{background-image:repeating-radial-gradient(circle at 72% 40%,transparent 0 5px,color-mix(in srgb,var(--st) 55%,transparent) 5px 6px)}
+.bgs i[data-bg=fizz]{background-image:radial-gradient(circle at 20% 75%,transparent 0 3px,var(--st) 3px 4px,transparent 4px),radial-gradient(circle at 55% 45%,transparent 0 5px,var(--st) 5px 6px,transparent 6px),radial-gradient(circle at 82% 70%,transparent 0 2px,var(--st) 2px 3px,transparent 3px),radial-gradient(circle at 70% 20%,transparent 0 3px,var(--st) 3px 4px,transparent 4px)}
+
+#fx{position:sticky;top:0;height:var(--fxh,100vh);margin:0 0 calc(var(--fxh,100vh)*-1);overflow:hidden;pointer-events:none;z-index:0}
+#fx canvas{position:absolute;inset:0;width:100%;height:100%;opacity:.7}
+#fx.off *,#fx.off::before,#fx.off::after{animation-play-state:paused!important}
+
+/* Foco */
+#fx[data-k=foco]{background:radial-gradient(circle 260px at var(--mx,50%) var(--my,38%),color-mix(in srgb,var(--st) 30%,transparent),transparent 72%)}
+#fx[data-k=foco]::after{content:'';position:absolute;inset:0;background:linear-gradient(var(--st) 1px,transparent 1px) 0 0/28px 28px,linear-gradient(90deg,var(--st) 1px,transparent 1px) 0 0/28px 28px;opacity:.4;-webkit-mask:radial-gradient(circle 220px at var(--mx,50%) var(--my,38%),#000,transparent 78%);mask:radial-gradient(circle 220px at var(--mx,50%) var(--my,38%),#000,transparent 78%)}
+
+/* Aurora */
+#fx[data-k=aurora]::before,#fx[data-k=aurora]::after{content:'';position:absolute;inset:-35%;will-change:transform}
+#fx[data-k=aurora]::before{background:radial-gradient(38% 34% at 25% 30%,color-mix(in srgb,var(--st) 42%,transparent),transparent 72%),radial-gradient(34% 40% at 78% 70%,color-mix(in srgb,var(--st) 30%,transparent),transparent 72%);animation:fxdrift 17s ease-in-out infinite alternate}
+#fx[data-k=aurora]::after{background:radial-gradient(36% 38% at 72% 24%,color-mix(in srgb,color-mix(in srgb,var(--st) 55%,#fff) 34%,transparent),transparent 72%),radial-gradient(40% 34% at 22% 78%,color-mix(in srgb,color-mix(in srgb,var(--st) 60%,#000) 22%,transparent),transparent 72%);animation:fxdrift2 23s ease-in-out infinite alternate}
+@keyframes fxdrift{from{transform:translate(-7%,5%) rotate(0) scale(1)}to{transform:translate(7%,-6%) rotate(10deg) scale(1.18)}}
+@keyframes fxdrift2{from{transform:translate(6%,-4%) rotate(0) scale(1.1)}to{transform:translate(-8%,6%) rotate(-12deg) scale(.95)}}
+
+/* Trazos */
+#fx[data-k=draw]{color:var(--st);--fxt:14s}
+#fx[data-k=draw] svg{position:absolute;inset:0;opacity:.5}
+#fx[data-k=draw] .dr{stroke-dasharray:1;animation:fxdraw var(--fxt) cubic-bezier(.45,0,.25,1) var(--fxd,0s) infinite backwards}
+@keyframes fxdraw{0%{stroke-dashoffset:1}40%,66%{stroke-dashoffset:0}96%,100%{stroke-dashoffset:-1}}
+
+/* Brindis */
+#fx .fxb{position:absolute;bottom:-24px;border-radius:50%;border:1px solid color-mix(in srgb,var(--st) 60%,transparent);background:radial-gradient(circle at 32% 30%,color-mix(in srgb,#fff 70%,transparent),transparent 58%),color-mix(in srgb,var(--st) 10%,transparent);opacity:0;animation:fxrise var(--d,10s) linear var(--dl,0s) infinite}
+@keyframes fxrise{0%{opacity:0;transform:translate(0,0)}10%{opacity:.85}50%{transform:translate(var(--sw),calc(var(--fxh)*-.5))}90%{opacity:.85}100%{opacity:0;transform:translate(calc(var(--sw)*-1),calc(var(--fxh)*-1 - 40px))}}
+
+@media (prefers-reduced-motion:reduce){
+  #fx *,#fx::before,#fx::after{animation:none!important}
+  #fx .fxb{opacity:.55;transform:translateY(calc(var(--fxh)*var(--p)*-1))}
+}

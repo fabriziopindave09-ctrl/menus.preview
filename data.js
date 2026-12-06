@@ -50,7 +50,12 @@ const BGS=[
   {id:'bubbles',es:'Burbujas',en:'Bubbles'},
   {id:'pin',es:'Rayas finas',en:'Pinstripe'},
   {id:'fade',es:'Degradado',en:'Gradient'},
-  {id:'glow',es:'Resplandor',en:'Glow'}
+  {id:'glow',es:'Resplandor',en:'Glow'},
+  {id:'foco',es:'Foco',en:'Spotlight',an:1},
+  {id:'rain',es:'Lluvia',en:'Rain',an:1},
+  {id:'aurora',es:'Aurora',en:'Aurora',an:1},
+  {id:'draw',es:'Trazos',en:'Strokes',an:1},
+  {id:'fizz',es:'Brindis',en:'Fizz',an:1}
 ];
 
 const TAGS={
