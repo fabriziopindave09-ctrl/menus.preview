@@ -17,7 +17,19 @@ const THEMES=[
   {id:'rojo',es:'Rojo bar',en:'Bar red',hex:'#c0262d'},
   {id:'miel',es:'Miel',en:'Honey',hex:'#d89a1f'},
   {id:'menta',es:'Menta',en:'Mint',hex:'#1fa58a'},
-  {id:'grafito',es:'Grafito',en:'Graphite',hex:'#3b3f46'}
+  {id:'grafito',es:'Grafito',en:'Graphite',hex:'#3b3f46'},
+  {id:'naranja',es:'Naranja',en:'Orange',hex:'#e2701a'},
+  {id:'mostaza',es:'Mostaza',en:'Mustard',hex:'#b8921f'},
+  {id:'bosque',es:'Verde bosque',en:'Forest',hex:'#2f6b3f'},
+  {id:'turquesa',es:'Turquesa',en:'Teal',hex:'#0d9aa8'},
+  {id:'cielo',es:'Cielo',en:'Sky',hex:'#2b8fd9'},
+  {id:'noche',es:'Azul noche',en:'Midnight',hex:'#1f3a6e'},
+  {id:'lavanda',es:'Lavanda',en:'Lavender',hex:'#8b7bd8'},
+  {id:'fucsia',es:'Fucsia',en:'Fuchsia',hex:'#c026a3'},
+  {id:'bordo',es:'Bordó',en:'Burgundy',hex:'#7b1e3a'},
+  {id:'rosa',es:'Rosa viejo',en:'Dusty rose',hex:'#c0728a'},
+  {id:'chocolate',es:'Chocolate',en:'Chocolate',hex:'#5a3825'},
+  {id:'cobre',es:'Cobre',en:'Copper',hex:'#b4693a'}
 ];
 
 // Tipografías: título + texto (Google Fonts). `serif` indica qué fuente estándar usar en los PDF.
@@ -55,8 +67,14 @@ const BGS=[
   {id:'rain',es:'Lluvia',en:'Rain',an:1},
   {id:'aurora',es:'Aurora',en:'Aurora',an:1},
   {id:'draw',es:'Trazos',en:'Strokes',an:1},
-  {id:'fizz',es:'Brindis',en:'Fizz',an:1}
+  {id:'fizz',es:'Brindis',en:'Fizz',an:1},
+  {id:'emoji',es:'Emojis',en:'Emojis'},
+  {id:'emojirain',es:'Emojis cayendo',en:'Falling emojis',an:1}
 ];
+
+// Emojis para el fondo: de la cafetería (primeros) al bar (últimos). El orden no se puede cambiar:
+// los QR guardan la posición de cada emoji.
+const EMOJIS=['☕','🥐','🍰','🧁','🍩','🍪','🥞','🍳','🥪','🍕','🍔','🍟','🍓','🍋','🧃','🍹','🍸','🥂','🍷','🍺','🍻','🥃','🍾','🧊'];
 
 const TAGS={
   pop:{es:'Popular',en:'Popular'},

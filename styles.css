@@ -289,13 +289,13 @@ dialog .x{position:absolute;top:10px;right:10px;z-index:3;width:36px;height:36px
 .bgs button{position:relative}
 .bgs .an{position:absolute;top:-4px;right:-3px;width:16px;height:16px;display:grid;place-items:center;border-radius:50%;background:var(--st);color:var(--on);font-size:.55rem;line-height:1;z-index:2}
 .bgs i[data-bg=foco]{background-image:radial-gradient(circle at 60% 40%,color-mix(in srgb,var(--st) 45%,transparent),transparent 62%),linear-gradient(var(--pl) 1px,transparent 1px),linear-gradient(90deg,var(--pl) 1px,transparent 1px);background-size:100% 100%,10px 10px,10px 10px}
-.bgs i[data-bg=rain]{background-image:repeating-linear-gradient(90deg,color-mix(in srgb,var(--st) 55%,transparent) 0 2px,transparent 2px 7px);-webkit-mask:linear-gradient(180deg,#000,transparent);mask:linear-gradient(180deg,#000,transparent)}
+.bgs i[data-bg=rain]{background-image:repeating-linear-gradient(100deg,transparent 0 6px,color-mix(in srgb,var(--st) 65%,transparent) 6px 7.5px);-webkit-mask:linear-gradient(180deg,#000,transparent);mask:linear-gradient(180deg,#000,transparent)}
 .bgs i[data-bg=aurora]{background-image:radial-gradient(60% 70% at 20% 30%,color-mix(in srgb,var(--st) 55%,transparent),transparent 70%),radial-gradient(55% 70% at 80% 70%,color-mix(in srgb,var(--st) 35%,transparent),transparent 70%)}
 .bgs i[data-bg=draw]{background-image:repeating-radial-gradient(circle at 72% 40%,transparent 0 5px,color-mix(in srgb,var(--st) 55%,transparent) 5px 6px)}
 .bgs i[data-bg=fizz]{background-image:radial-gradient(circle at 20% 75%,transparent 0 3px,var(--st) 3px 4px,transparent 4px),radial-gradient(circle at 55% 45%,transparent 0 5px,var(--st) 5px 6px,transparent 6px),radial-gradient(circle at 82% 70%,transparent 0 2px,var(--st) 2px 3px,transparent 3px),radial-gradient(circle at 70% 20%,transparent 0 3px,var(--st) 3px 4px,transparent 4px)}
 
 #fx{position:sticky;top:0;height:var(--fxh,100vh);margin:0 0 calc(var(--fxh,100vh)*-1);overflow:hidden;pointer-events:none;z-index:0}
-#fx canvas{position:absolute;inset:0;width:100%;height:100%;opacity:.7}
+#fx canvas{position:absolute;inset:0;width:100%;height:100%;opacity:.9}
 #fx.off *,#fx.off::before,#fx.off::after{animation-play-state:paused!important}
 
 /* Foco */
@@ -323,3 +323,21 @@ dialog .x{position:absolute;top:10px;right:10px;z-index:3;width:36px;height:36px
   #fx *,#fx::before,#fx::after{animation:none!important}
   #fx .fxb{opacity:.55;transform:translateY(calc(var(--fxh)*var(--p)*-1))}
 }
+
+/* ---------- emojis de fondo, sombra del texto y selector de emojis */
+.menu[data-bg=emoji]{background-image:var(--etile,none);background-size:120px 120px}
+.bgs i[data-bg=emoji]::after,.bgs i[data-bg=emojirain]::after{position:absolute;inset:0;display:grid;place-items:center;font-size:17px;letter-spacing:5px;opacity:.85}
+.bgs i[data-bg=emoji]::after{content:'☕🍸'}
+.bgs i[data-bg=emojirain]::after{content:'🍹🥐'}
+#fx .fxe{position:absolute;top:0;line-height:1;opacity:0;animation:fxfall var(--d,12s) linear var(--dl,0s) infinite}
+@keyframes fxfall{0%{opacity:0;transform:translate(0,-40px) rotate(0)}8%{opacity:.7}92%{opacity:.7}100%{opacity:0;transform:translate(var(--sw),calc(var(--fxh) + 40px)) rotate(var(--rot))}}
+@media (prefers-reduced-motion:reduce){#fx .fxe{opacity:.5;transform:translateY(calc(var(--fxh)*var(--p)))}}
+.emobox{margin-top:14px;padding-top:12px;border-top:1px dashed var(--line)}
+.emos{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}
+.emos button{aspect-ratio:1;font-size:1.3rem;line-height:1;border-radius:var(--rs);border:1px solid var(--line);background:var(--bg);transition:.15s}
+.emos button:hover{border-color:var(--stx)}
+.emos button.on{border-color:var(--st);background:var(--pl);box-shadow:inset 0 0 0 1.5px var(--st)}
+.menu[data-sh="1"]{--tsh:0 2px 6px rgba(0,0,0,.3)}
+.menu[data-sh="2"]{--tsh:2px 2px 0 color-mix(in srgb,var(--st) 60%,transparent)}
+.menu[data-sh="3"]{--tsh:0 0 6px var(--st),0 0 16px color-mix(in srgb,var(--st) 70%,transparent)}
+.menu :is(.cover h1,.cover p,.sec>h2,.promo b,.tx h3,.foot b){text-shadow:var(--tsh,none)}

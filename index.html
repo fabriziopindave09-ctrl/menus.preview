@@ -12,7 +12,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Bebas+Neue&family=Caveat:wght@600;700&family=Cormorant+Garamond:wght@500;600;700&family=DM+Sans:wght@400;500;700&family=DM+Serif+Display&family=Fraunces:wght@600;700&family=Nunito:wght@400;600;700&family=Pacifico&family=Playfair+Display:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Quicksand:wght@500;700&family=Space+Grotesk:wght@400;500;700&family=Syne:wght@600;700;800&display=swap">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-<link rel="stylesheet" href="styles.css?v=5">
+<link rel="stylesheet" href="styles.css?v=7">
 </head>
 <body>
 
@@ -52,11 +52,18 @@
   <div class="ps">
     <h2 data-i="s_font">Tipografía</h2>
     <div class="fonts" id="fonts"></div>
+    <h2 style="margin-top:16px" data-i="s_sh">Sombra del texto</h2>
+    <div class="opts" id="shadows"></div>
   </div>
   <div class="ps">
     <h2 data-i="s_bg">Fondo</h2>
     <p class="h" data-i="s_bg_h"></p>
     <div class="bgs" id="bgs"></div>
+    <div class="emobox" id="emojiBox" hidden>
+      <h2 data-i="s_emo">Emojis de fondo</h2>
+      <p class="h" data-i="s_emo_h"></p>
+      <div class="emos" id="emos"></div>
+    </div>
   </div>
   <div class="ps">
     <h2 data-i="s_lay">Diseño de la carta</h2>
@@ -166,10 +173,10 @@
 <dialog id="dlg" aria-label="Detalle"></dialog>
 <div class="toast" id="toast" role="status"><i id="ti" class="fas fa-check"></i><span id="tm"></span></div>
 
-<script src="data.js?v=3"></script>
+<script src="data.js?v=4"></script>
 <script src="qr.js?v=1"></script>
-<script src="fx.js?v=1"></script>
-<script src="script.js?v=5"></script>
+<script src="fx.js?v=3"></script>
+<script src="script.js?v=6"></script>
 <script src="sales.js?v=2"></script>
 </body>
 </html>

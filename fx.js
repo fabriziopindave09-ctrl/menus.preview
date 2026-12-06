@@ -1,13 +1,13 @@
 /* Fondos animados del menú. Mismas técnicas que el portafolio:
-   Foco (halo que sigue al cursor con variables --mx/--my), Lluvia (canvas con estela),
-   Aurora (gradientes que derivan), Trazos (SVG con stroke-dashoffset) y Brindis (burbujas CSS).
+   Foco (halo que sigue al cursor con variables --mx/--my), Lluvia (canvas con gotas),
+   Aurora (gradientes que derivan), Trazos (SVG con stroke-dashoffset), Brindis (burbujas CSS)
+   y Emojis cayendo (CSS). "Emojis" es un patrón fijo dibujado en un canvas y usado como imagen de fondo.
    Respetan prefers-reduced-motion y se pausan fuera de pantalla, con la pestaña oculta o con un diálogo abierto. */
 (function(){
   'use strict';
-  const KIND={foco:1,rain:1,aurora:1,draw:1,fizz:1};
+  const KIND={foco:1,rain:1,aurora:1,draw:1,fizz:1,emojirain:1};
   const rm=matchMedia('(prefers-reduced-motion:reduce)');
-  const CH='$0123456789.,+%'.split('');
-  const FX={k:null,wrap:null,cv:null,cx:null,raf:0,io:null,vis:true,w:0,h:0,drops:[],fs:15,last:0,col:'#c4572d',hd:'#fff',x:0,y:0,tx:0,ty:0,mvT:0};
+  const FX={k:null,wrap:null,cv:null,cx:null,raf:0,io:null,vis:true,w:0,h:0,drops:[],col:'#c4572d',last:0,x:0,y:0,tx:0,ty:0,mvT:0};
   const still=()=>rm.matches;
   const busy=()=>document.hidden||!FX.vis||!!document.querySelector('dialog[open]');
 
@@ -32,28 +32,54 @@
     return s;
   }
 
-  // ---- Lluvia: canvas con estela
+  // ---- Emojis cayendo: los que eligió la persona (de la cafetería al bar)
+  function emofall(){
+    const l=emoList().map(i=>EMOJIS[i]),n=matchMedia('(max-width:520px)').matches?12:18;let s='';
+    for(let i=0;i<n;i++){
+      const d=9+Math.random()*9;
+      s+='<span class="fxe" style="left:'+(Math.random()*96).toFixed(1)+'%;font-size:'+(16+Math.random()*16).toFixed(0)+'px;--d:'+d.toFixed(1)+'s;--dl:-'+(Math.random()*d).toFixed(1)+'s;--sw:'+(Math.random()*60-30).toFixed(0)+'px;--rot:'+(Math.random()*120-60).toFixed(0)+'deg;--p:'+Math.random().toFixed(2)+'">'+l[i%l.length]+'</span>';
+    }
+    return s;
+  }
+
+  // ---- Emojis (patrón fijo): se dibuja una baldosa en un canvas y se repite como fondo
+  const tiles={};
+  function emojiTile(){
+    const l=emoList().map(i=>EMOJIS[i]),key=l.join('');
+    if(tiles[key])return tiles[key];
+    const Z=2,W=120,c=document.createElement('canvas');c.width=c.height=W*Z;
+    const x=c.getContext('2d');x.scale(Z,Z);x.textAlign='center';x.textBaseline='middle';x.globalAlpha=.24;
+    [[30,32,-14,26],[90,58,12,22],[42,96,-8,24],[100,106,18,20]].forEach((p,i)=>{
+      x.save();x.translate(p[0],p[1]);x.rotate(p[2]*Math.PI/180);
+      x.font=p[3]+'px "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif';
+      x.fillText(l[i%l.length],0,0);x.restore();
+    });
+    return tiles[key]=c.toDataURL('image/png');
+  }
+
+  // ---- Lluvia: gotas que caen en diagonal (canvas)
+  const SLANT=.16;
+  const newDrop=init=>({x:Math.random()*(FX.w+60)-30,y:init?Math.random()*FX.h:-Math.random()*80,l:10+Math.random()*18,v:2.6+Math.random()*3.4,a:.3+Math.random()*.5});
   function sizeRain(){
-    const dpr=Math.min(devicePixelRatio||1,2),w=FX.w,h=FX.h,cs=getComputedStyle(document.documentElement);
+    const dpr=Math.min(devicePixelRatio||1,2),w=FX.w,h=FX.h;
     FX.cv.width=Math.round(w*dpr);FX.cv.height=Math.round(h*dpr);
-    FX.fs=w<420?13:15;
-    FX.col=cs.getPropertyValue('--st').trim()||'#c4572d';
-    FX.hd=cs.getPropertyValue('--tx').trim()||'#fff';
-    FX.drops=Array.from({length:Math.ceil(w/FX.fs)},()=>({y:Math.random()*(h/FX.fs)*1.2-8,v:.22+Math.random()*.5}));
-    FX.cx.setTransform(dpr,0,0,dpr,0,0);
-    FX.cx.font='600 '+FX.fs+'px ui-monospace,Menlo,Consolas,"Courier New",monospace';
-    FX.cx.textBaseline='top';
-    for(let k=0;k<45;k++)stepRain();
+    FX.col=getComputedStyle(document.documentElement).getPropertyValue('--st').trim()||'#c4572d';
+    FX.drops=Array.from({length:Math.max(14,Math.round(w/11))},()=>newDrop(true));
+    FX.cx.setTransform(dpr,0,0,dpr,0,0);FX.cx.lineCap='round';
+    stepRain();
   }
   function stepRain(){
-    const cx=FX.cx,fs=FX.fs,w=FX.w,h=FX.h;
-    cx.globalCompositeOperation='destination-out';cx.fillStyle='rgba(0,0,0,.1)';cx.fillRect(0,0,w,h);
-    cx.globalCompositeOperation='source-over';
-    for(let i=0;i<FX.drops.length;i++){
-      const d=FX.drops[i],p=Math.floor(d.y);d.y+=d.v;const r=Math.floor(d.y);
-      if(r!==p&&r>=0&&r*fs<h){cx.fillStyle=Math.random()<.08?FX.hd:FX.col;cx.fillText(CH[Math.random()*CH.length|0],i*fs,r*fs)}
-      if(d.y*fs>h&&Math.random()>.97){d.y=-Math.random()*24;d.v=.22+Math.random()*.5}
+    const cx=FX.cx,w=FX.w,h=FX.h;
+    cx.clearRect(0,0,w,h);cx.strokeStyle=cx.fillStyle=FX.col;
+    for(const d of FX.drops){
+      d.y+=d.v;d.x+=d.v*SLANT;
+      if(d.y-d.l>h||d.x>w+30){Object.assign(d,newDrop(false));if(Math.random()<.5)d.x=Math.random()*w}
+      const tx=d.x-d.l*SLANT,ty=d.y-d.l,mx=d.x-d.l*.4*SLANT,my=d.y-d.l*.4;
+      cx.lineWidth=1.1;cx.globalAlpha=d.a*.35;cx.beginPath();cx.moveTo(tx,ty);cx.lineTo(mx,my);cx.stroke();   // estela
+      cx.lineWidth=2.2;cx.globalAlpha=Math.min(1,d.a+.15);cx.beginPath();cx.moveTo(mx,my);cx.lineTo(d.x,d.y);cx.stroke();      // cuerpo
+      cx.beginPath();cx.arc(d.x,d.y,1.5,0,6.283);cx.fill();                                                    // punta de la gota
     }
+    cx.globalAlpha=1;
   }
 
   // ---- Foco: halo que sigue al cursor (o pasea solo)
@@ -72,7 +98,7 @@
     FX.raf=0;
     if(!FX.wrap||!FX.wrap.isConnected||still())return;
     if(!busy()){
-      if(FX.k==='rain'){if(t-FX.last>=45){FX.last=t;stepRain()}}
+      if(FX.k==='rain'){if(t-FX.last>=33){FX.last=t;stepRain()}}
       else if(FX.k==='foco'){
         if(t-FX.mvT>2500){FX.tx=FX.w*(.5+.3*Math.sin(t/2600));FX.ty=FX.h*(.38+.18*Math.sin(t/1900+1))}
         FX.x+=(FX.tx-FX.x)*.12;FX.y+=(FX.ty-FX.y)*.12;setFoco();
@@ -95,11 +121,15 @@
     if(FX.io){FX.io.disconnect();FX.io=null}
     FX.wrap=null;FX.cv=null;FX.k=null;
     const menu=document.getElementById('menu'),k=BGS[S.b].id;
-    if(!menu||!KIND[k])return;
+    if(!menu)return;
+    menu.style.removeProperty('--etile');
+    if(k==='emoji')menu.style.setProperty('--etile','url('+emojiTile()+')');
+    if(!KIND[k])return;
     const wr=document.createElement('div');wr.id='fx';wr.dataset.k=k;wr.setAttribute('aria-hidden','true');
     if(k==='rain'){const c=document.createElement('canvas');wr.appendChild(c);FX.cv=c;FX.cx=c.getContext('2d')}
     else if(k==='draw')wr.innerHTML=DRAW;
     else if(k==='fizz')wr.innerHTML=fizz();
+    else if(k==='emojirain')wr.innerHTML=emofall();
     menu.insertBefore(wr,menu.firstChild);
     FX.wrap=wr;FX.k=k;size();
     if(k==='foco'){FX.x=FX.tx=FX.w/2;FX.y=FX.ty=FX.h*.38;setFoco()}

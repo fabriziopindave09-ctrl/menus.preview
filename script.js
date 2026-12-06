@@ -6,7 +6,11 @@
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const PUB=document.documentElement.classList.contains('pub');
 const RATE=1300; // cotización de ejemplo ARS por USD
-const KEYS=['p','c','t','b','l','r','d','n','g','k','u','i'];
+const KEYS=['p','c','t','b','l','r','d','n','g','k','u','i','s','e'];
+const EMO_BGS=['emoji','emojirain'];
+const EDEF={cafe:[0,1,2],bar:[16,19,20]};
+const cleanE=v=>String(v||'').split('.').filter(x=>/^\d+$/.test(x)).map(Number).filter((n,i,ar)=>n<EMOJIS.length&&ar.indexOf(n)===i).slice(0,3).join('.');
+function emoList(){const a=cleanE(S.e).split('.').filter(x=>x!=='').map(Number);return a.length?a:(EDEF[PRESETS[S.p].id]||[0,1,2])}
 
 // ---------- textos de la interfaz
 const I18N={es:{
@@ -14,7 +18,7 @@ const I18N={es:{
   intro:'Probá cómo se vería la carta de tu cafetería o bar: cambiá el color, la tipografía y el fondo, y mirá el resultado en vivo. Después descargá el QR y el cartel para imprimir.',
   s_local:'Tu local',s_local_h:'Se ve en vivo en el menú. Si lo dejás vacío, se usa el del ejemplo.',f_name:'Nombre',f_tag:'Eslogan',f_city:'Ciudad',
   s_ex:'Ejemplo por rubro',s_ex_h:'Al elegir un rubro se carga un estilo sugerido. Después lo cambiás a gusto.',
-  s_color:'Color',s_font:'Tipografía',s_bg:'Fondo',s_bg_h:'El ★ marca los fondos animados.',s_lay:'Diseño de la carta',s_r:'Bordes',
+  s_color:'Color',s_font:'Tipografía',s_bg:'Fondo',s_bg_h:'El ★ marca los fondos animados.',s_emo:'Emojis de fondo',s_emo_h:'Elegí hasta 3: van de la cafetería al bar.',s_sh:'Sombra del texto',sh0:'Sin sombra',sh1:'Suave',sh2:'Marcada',sh3:'Neón',s_lay:'Diseño de la carta',s_r:'Bordes',
   b_rand:'Sorprendeme',b_reset:'Empezar de nuevo',fab:'Personalizar',fab_done:'Listo',
   q_h:'Código QR de tu menú',q_p:'Al escanearlo, el celular abre este mismo menú con tus colores y tu tipografía.',q_url:'Dirección donde publicarás el menú',
   q_poster:'Cartel A4 con QR (PDF)',q_cards:'Tarjetas de mesa',q_menu:'Carta imprimible',q_open:'Ver menú público',q_copy:'Copiar link',
@@ -37,7 +41,7 @@ const I18N={es:{
   intro:'Try how your café or bar menu would look: change the color, typeface and background, and see the result live. Then download the QR and the poster to print.',
   s_local:'Your venue',s_local_h:'Shown live in the menu. Leave it empty to use the sample one.',f_name:'Name',f_tag:'Tagline',f_city:'City',
   s_ex:'Sample by type',s_ex_h:'Picking a type loads a suggested style. Then change it however you like.',
-  s_color:'Color',s_font:'Typography',s_bg:'Background',s_bg_h:'The ★ marks the animated backgrounds.',s_lay:'Menu layout',s_r:'Corners',
+  s_color:'Color',s_font:'Typography',s_bg:'Background',s_bg_h:'The ★ marks the animated backgrounds.',s_emo:'Background emojis',s_emo_h:'Pick up to 3: from the café to the bar.',s_sh:'Text shadow',sh0:'None',sh1:'Soft',sh2:'Bold',sh3:'Neon',s_lay:'Menu layout',s_r:'Corners',
   b_rand:'Surprise me',b_reset:'Start over',fab:'Customize',fab_done:'Done',
   q_h:'Your menu QR code',q_p:'When scanned, the phone opens this same menu with your colors and typeface.',q_url:'Address where you will publish the menu',
   q_poster:'A4 poster with QR (PDF)',q_cards:'Table cards',q_menu:'Printable menu',q_open:'View public menu',q_copy:'Copy link',
@@ -59,7 +63,7 @@ const I18N={es:{
 
 // ---------- estado
 const look=p=>({c:p.look.c,t:p.look.t,b:p.look.b,d:p.look.d,l:p.look.l});
-const DEF=()=>({p:0,...look(PRESETS[0]),r:0,n:'',g:'',k:'',u:'ARS',i:(navigator.language||'es').startsWith('en')?'en':'es'});
+const DEF=()=>({p:0,...look(PRESETS[0]),r:0,n:'',g:'',k:'',u:'ARS',i:(navigator.language||'es').startsWith('en')?'en':'es',s:0,e:''});
 let S=DEF(),Q='',FLT='';
 const T=k=>I18N[S.i][k],L=(a,b)=>S.i==='en'?b:a;
 const clamp=(v,max,d)=>{v=parseInt(v,10);return isNaN(v)||v<0||v>max?d:v};
@@ -67,14 +71,14 @@ function readURL(){
   const u=new URLSearchParams(location.search);if(![...u.keys()].some(k=>KEYS.includes(k)))return null;
   const D=DEF(),o={};
   o.p=clamp(u.get('p'),PRESETS.length-1,D.p);o.c=clamp(u.get('c'),THEMES.length-1,D.c);o.t=clamp(u.get('t'),FONTS.length-1,D.t);
-  o.b=clamp(u.get('b'),BGS.length-1,D.b);o.l=clamp(u.get('l'),2,D.l);o.r=clamp(u.get('r'),1,0);
+  o.b=clamp(u.get('b'),BGS.length-1,D.b);o.l=clamp(u.get('l'),2,D.l);o.r=clamp(u.get('r'),1,0);o.s=clamp(u.get('s'),3,0);o.e=cleanE(u.get('e'));
   o.d=u.get('d')==='d'?'d':'l';o.u=u.get('u')==='USD'?'USD':'ARS';o.i=u.get('i')==='en'?'en':(u.get('i')==='es'?'es':D.i);
   o.n=(u.get('n')||'').slice(0,32);o.g=(u.get('g')||'').slice(0,60);o.k=(u.get('k')||'').slice(0,40);
   return o;
 }
 function load(){
   const fromUrl=readURL();if(fromUrl){S=fromUrl;return true}
-  if(!PUB)try{const j=JSON.parse(localStorage.getItem('mq-state')||'null');if(j&&typeof j==='object'){const D=DEF();S={...D,...j};S.p=clamp(S.p,PRESETS.length-1,0);S.c=clamp(S.c,THEMES.length-1,0);S.t=clamp(S.t,FONTS.length-1,0);S.b=clamp(S.b,BGS.length-1,0);S.l=clamp(S.l,2,0);S.r=clamp(S.r,1,0);return true}}catch(e){}
+  if(!PUB)try{const j=JSON.parse(localStorage.getItem('mq-state')||'null');if(j&&typeof j==='object'){const D=DEF();S={...D,...j};S.p=clamp(S.p,PRESETS.length-1,0);S.c=clamp(S.c,THEMES.length-1,0);S.t=clamp(S.t,FONTS.length-1,0);S.b=clamp(S.b,BGS.length-1,0);S.l=clamp(S.l,2,0);S.r=clamp(S.r,1,0);S.s=clamp(S.s,3,0);S.e=cleanE(S.e);return true}}catch(e){}
   return false;
 }
 function save(){if(PUB)return;try{localStorage.setItem('mq-state',JSON.stringify(S))}catch(e){}}
@@ -126,11 +130,16 @@ function buildPanel(){
   $('#bgs').innerHTML=BGS.map((b,i)=>`<button data-b="${i}"><i data-bg="${b.id}"></i>${b.an?'<b class="an" title="Animado">★</b>':''}<span></span></button>`).join('');
   $('#lays').innerHTML=[0,1,2].map(i=>`<button class="opt" data-l="${i}"></button>`).join('');
   $('#radii').innerHTML=[0,1].map(i=>`<button class="opt" data-r="${i}"></button>`).join('');
+  $('#shadows').innerHTML=[0,1,2,3].map(i=>`<button class="opt" data-s="${i}"></button>`).join('');
+  $('#emos').innerHTML=EMOJIS.map((e,i)=>`<button data-e="${i}" aria-label="${e}">${e}</button>`).join('');
 }
 function syncPanel(){
   const on=(sel,attr,val)=>$$(sel).forEach(b=>b.classList.toggle('on',String(b.dataset[attr])===String(val)));
   on('#presets button','p',S.p);on('#swatches button','c',S.c);on('#modes button','d',S.d);on('#fonts button','t',S.t);
   on('#bgs button','b',S.b);on('#lays button','l',S.l);on('#radii button','r',S.r);
+  on('#shadows button','s',S.s);
+  $('#emojiBox').hidden=!EMO_BGS.includes(BGS[S.b].id);
+  {const el=emoList();$$('#emos button').forEach(b=>b.classList.toggle('on',el.includes(+b.dataset.e)))}
   $$('[data-lang]').forEach(b=>b.classList.toggle('on',b.dataset.lang===S.i));
   $$('[data-cur]').forEach(b=>b.classList.toggle('on',b.dataset.cur===S.u));
   const P=PRESETS[S.p];
@@ -141,6 +150,7 @@ function syncPanel(){
   $$('#bgs button span').forEach((s,i)=>s.textContent=L(BGS[i].es,BGS[i].en));
   $$('#lays button').forEach(b=>b.textContent=T('lay'+b.dataset.l));
   $$('#radii button').forEach(b=>b.textContent=T('r'+b.dataset.r));
+  $$('#shadows button').forEach(b=>b.textContent=T('sh'+b.dataset.s));
   const set=(id,v,ph)=>{const e=$(id);if(document.activeElement!==e)e.value=v;e.placeholder=ph};
   set('#inName',S.n,P.name);set('#inTag',S.g,L(P.tag.es,P.tag.en));set('#inCity',S.k,P.city);
 }
@@ -157,7 +167,7 @@ const img=(id,w)=>`<img src="${PX(id,w)}" alt="" loading="lazy" decoding="async"
 function info(){const P=PRESETS[S.p];return{P,name:S.n.trim()||P.name,tag:S.g.trim()||L(P.tag.es,P.tag.en),city:S.k.trim()||P.city}}
 function renderMenu(){
   const{P,name,tag,city}=info(),menu=$('#menu'),sc=$('#screen'),keep=sc.scrollTop;
-  menu.dataset.bg=BGS[S.b].id;menu.dataset.lay=S.l;menu.dataset.r=S.r;
+  menu.dataset.bg=BGS[S.b].id;menu.dataset.lay=S.l;menu.dataset.r=S.r;menu.dataset.sh=S.s;
   const promo=P.promo;
   menu.innerHTML=`
   <header class="cover" style="background-image:url('${PX(P.hero,1200)}')">
@@ -228,6 +238,8 @@ function defaultBase(){return/^https?:$/.test(location.protocol)&&!/^(localhost|
 const cleanBase=u=>(u||'').trim().split('#')[0].split('?')[0];
 function query(withText){
   const q=['menu=1','p='+S.p,'c='+S.c,'t='+S.t,'b='+S.b,'l='+S.l,'r='+S.r,'d='+S.d,'u='+S.u,'i='+S.i];
+  if(S.s)q.push('s='+S.s);
+  if(EMO_BGS.includes(BGS[S.b].id)&&S.e)q.push('e='+S.e);
   if(withText)[['n',S.n.trim()],['g',S.g.trim()],['k',S.k.trim()]].forEach(([k,v])=>{if(v)q.push(k+'='+encodeURIComponent(v))});
   return q.join('&');
 }
@@ -286,6 +298,8 @@ document.addEventListener('click',e=>{
   if(b=c('#modes [data-d]'))return patch({d:b.dataset.d});
   if(b=c('#fonts [data-t]'))return patch({t:+b.dataset.t});
   if(b=c('#bgs [data-b]'))return patch({b:+b.dataset.b});
+  if(b=c('#emos [data-e]')){const i=+b.dataset.e,l=emoList();let n=l.includes(i)?l.filter(x=>x!==i):[...l,i].slice(-3);if(!n.length)n=[i];return patch({e:n.join('.')})}
+  if(b=c('#shadows [data-s]'))return patch({s:+b.dataset.s});
   if(b=c('#lays [data-l]'))return patch({l:+b.dataset.l});
   if(b=c('#radii [data-r]'))return patch({r:+b.dataset.r});
   if(b=c('.tabs [data-tab]'))return goTab(b.dataset.tab);
