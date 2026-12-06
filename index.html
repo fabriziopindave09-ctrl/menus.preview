@@ -12,12 +12,13 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Bebas+Neue&family=Caveat:wght@600;700&family=Cormorant+Garamond:wght@500;600;700&family=DM+Sans:wght@400;500;700&family=DM+Serif+Display&family=Fraunces:wght@600;700&family=Nunito:wght@400;600;700&family=Pacifico&family=Playfair+Display:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Quicksand:wght@500;700&family=Space+Grotesk:wght@400;500;700&family=Syne:wght@600;700;800&display=swap">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-<link rel="stylesheet" href="styles.css?v=1">
+<link rel="stylesheet" href="styles.css?v=3">
 </head>
 <body>
 
 <header class="top">
   <a class="brand" href="#"><span class="bm"><i class="fas fa-mug-hot"></i></span><span data-i="brand">Menú digital con QR</span></a>
+  <a class="btn pri sm" href="#pedido" data-i="cta">Pedí tu menú</a>
   <div class="seg sm" role="group" aria-label="Idioma"><button data-lang="es">ES</button><button data-lang="en">EN</button></div>
   <div class="seg sm" role="group" aria-label="Moneda"><button data-cur="ARS">ARS</button><button data-cur="USD">USD</button></div>
 </header>
@@ -25,6 +26,7 @@
 <section class="intro">
   <h1 data-i="h1">Tu menú, a un código QR de distancia</h1>
   <p data-i="intro">Probá cómo se vería la carta de tu cafetería o bar: cambiá el color, la tipografía y el fondo, y mirá el resultado en vivo. Después descargá el QR y el cartel para imprimir.</p>
+  <a class="btn pri" href="#pedido" style="margin-top:16px"><i class="fas fa-paper-plane"></i><span data-i="cta">Pedí tu menú</span></a>
 </section>
 
 <main class="wrap">
@@ -90,15 +92,81 @@
 </section>
 </main>
 
-<footer class="site"><span data-i="foot">Fotos de ejemplo: Pexels (uso libre). Las imágenes son ilustrativas. Todo se arma en tu navegador: nada se sube a ningún servidor.</span></footer>
+<section class="sales" id="pedido">
+  <div class="sales-in">
+    <h2 class="sh" data-i="sa_h">Cómo conseguir tu menú</h2>
+    <ol class="steps">
+      <li><span class="n">1</span><b data-i="st1_t"></b><p data-i="st1_p"></p></li>
+      <li><span class="n">2</span><b data-i="st2_t"></b><p data-i="st2_p"></p></li>
+      <li><span class="n">3</span><b data-i="st3_t"></b><p data-i="st3_p"></p></li>
+    </ol>
+
+    <h2 class="sh" data-i="pl_h">Planes</h2>
+    <div class="plans">
+      <article class="plan">
+        <h3 data-i="pl1_n"></h3><div class="pr" data-i="pl1_pr"></div>
+        <ul><li data-i="pl1_a"></li><li data-i="pl1_b"></li><li data-i="pl1_c"></li></ul>
+      </article>
+      <article class="plan hot">
+        <h3 data-i="pl2_n"></h3><div class="pr" data-i="pl2_pr"></div>
+        <ul><li data-i="pl2_a"></li><li data-i="pl2_b"></li><li data-i="pl2_c"></li><li data-i="pl2_d"></li></ul>
+      </article>
+    </div>
+    <p class="note" data-i="pl_note"></p>
+
+    <div class="reqbox">
+      <h2 class="sh" data-i="fo_h">Pedí tu menú</h2>
+      <p class="rp" data-i="fo_p"></p>
+      <form id="reqForm" action="https://api.web3forms.com/submit" method="POST">
+        <input type="hidden" name="access_key" value="aa8e4996-36d3-4751-a5bb-fb9b7e591ca2">
+        <input type="hidden" name="subject" value="Nueva solicitud de menú digital QR">
+        <input type="hidden" name="from_name" value="Menú digital QR">
+        <input type="checkbox" name="botcheck" class="sr" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <div class="grid2">
+          <label class="fld"><span data-i="fo_local"></span><input name="local" required maxlength="60" autocomplete="organization"></label>
+          <label class="fld"><span data-i="fo_rubro"></span><select name="rubro">
+            <option value="Cafetería" data-i="r_cafe"></option><option value="Bar" data-i="r_bar"></option>
+            <option value="Restaurante" data-i="r_resto"></option><option value="Otro" data-i="r_otro"></option></select></label>
+          <label class="fld"><span data-i="fo_name"></span><input name="name" required maxlength="60" autocomplete="name"></label>
+          <label class="fld"><span data-i="fo_wa"></span><input name="whatsapp" type="tel" inputmode="tel" required maxlength="25" autocomplete="tel"></label>
+          <label class="fld"><span data-i="fo_mail"></span><input name="email" type="email" maxlength="80" autocomplete="email"></label>
+          <label class="fld"><span data-i="fo_city"></span><input name="ciudad" maxlength="40" autocomplete="address-level2"></label>
+          <label class="fld"><span data-i="fo_link"></span><input name="carta_link" maxlength="200" autocomplete="off"></label>
+          <label class="fld"><span data-i="fo_plan"></span><select name="plan">
+            <option value="Básico" data-i="fo_plan1"></option><option value="Completo" data-i="fo_plan2"></option>
+            <option value="Sin definir" data-i="fo_plan3"></option></select></label>
+        </div>
+        <label class="fld"><span data-i="fo_msg"></span><textarea name="message" rows="3" maxlength="600"></textarea></label>
+        <div class="acts">
+          <button class="btn pri" type="submit" id="reqBtn"><i class="fas fa-paper-plane"></i><span data-i="fo_send">Enviar solicitud</span></button>
+          <a class="btn" id="waBtn" href="#" target="_blank" rel="noopener" hidden><i class="fab fa-whatsapp"></i><span data-i="wa_btn">Escribinos por WhatsApp</span></a>
+        </div>
+        <p class="note" data-i="fo_priv"></p>
+        <p class="rmsg" id="reqMsg" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<footer class="site">
+  <div class="fr">
+    <span data-i="ft_rights"></span>
+    <a href="https://wa.me/5492914499050" target="_blank" rel="noopener"><i class="fab fa-whatsapp"></i>WhatsApp</a>
+    <a href="mailto:fabriziopindave09@gmail.com"><i class="fas fa-envelope"></i>fabriziopindave09@gmail.com</a>
+    <a href="https://taplink.cc/rebelkidfbrii" target="_blank" rel="noopener"><i class="fas fa-link"></i>@rebelkidfbrii</a>
+    <span>Bahía Blanca, Argentina</span>
+  </div>
+  <p class="fm" data-i="foot"></p>
+</footer>
 
 <button class="fab" id="fab"><i class="fas fa-sliders"></i><span data-i="fab">Personalizar</span></button>
 
 <dialog id="dlg" aria-label="Detalle"></dialog>
 <div class="toast" id="toast" role="status"><i id="ti" class="fas fa-check"></i><span id="tm"></span></div>
 
-<script src="data.js?v=1"></script>
+<script src="data.js?v=2"></script>
 <script src="qr.js?v=1"></script>
-<script src="script.js?v=1"></script>
+<script src="script.js?v=3"></script>
+<script src="sales.js?v=2"></script>
 </body>
 </html>

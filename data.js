@@ -42,7 +42,15 @@ const BGS=[
   {id:'stripes',es:'Franjas',en:'Stripes'},
   {id:'check',es:'Mantel',en:'Tablecloth'},
   {id:'beans',es:'Granos',en:'Beans'},
-  {id:'paper',es:'Papel',en:'Paper'}
+  {id:'paper',es:'Papel',en:'Paper'},
+  {id:'lines',es:'Renglones',en:'Ruled'},
+  {id:'diamonds',es:'Rombos',en:'Diamonds'},
+  {id:'waves',es:'Ondas',en:'Waves'},
+  {id:'confetti',es:'Confeti',en:'Confetti'},
+  {id:'bubbles',es:'Burbujas',en:'Bubbles'},
+  {id:'pin',es:'Rayas finas',en:'Pinstripe'},
+  {id:'fade',es:'Degradado',en:'Gradient'},
+  {id:'glow',es:'Resplandor',en:'Glow'}
 ];
 
 const TAGS={
