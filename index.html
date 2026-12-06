@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="es" data-mode="light">
+<head>
+<meta charset="UTF-8">
+<script>if(/[?&]menu(=|&|$)/.test(location.search))document.documentElement.classList.add('pub')</script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Menú digital con QR | Preview</title>
+<meta name="description" content="Armá el menú de tu cafetería o bar: elegí colores, tipografía y fondo, y descargá el QR y el cartel listos para imprimir.">
+<meta name="theme-color" content="#fbf7f1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23c4572d'/%3E%3Cpath d='M16 24h26v14a10 10 0 0 1-10 10h-6a10 10 0 0 1-10-10zM42 27h4a5 5 0 0 1 0 10h-4' fill='none' stroke='%23fff' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Bebas+Neue&family=Caveat:wght@600;700&family=Cormorant+Garamond:wght@500;600;700&family=DM+Sans:wght@400;500;700&family=DM+Serif+Display&family=Fraunces:wght@600;700&family=Nunito:wght@400;600;700&family=Pacifico&family=Playfair+Display:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Quicksand:wght@500;700&family=Space+Grotesk:wght@400;500;700&family=Syne:wght@600;700;800&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<link rel="stylesheet" href="styles.css?v=1">
+</head>
+<body>
+
+<header class="top">
+  <a class="brand" href="#"><span class="bm"><i class="fas fa-mug-hot"></i></span><span data-i="brand">Menú digital con QR</span></a>
+  <div class="seg sm" role="group" aria-label="Idioma"><button data-lang="es">ES</button><button data-lang="en">EN</button></div>
+  <div class="seg sm" role="group" aria-label="Moneda"><button data-cur="ARS">ARS</button><button data-cur="USD">USD</button></div>
+</header>
+
+<section class="intro">
+  <h1 data-i="h1">Tu menú, a un código QR de distancia</h1>
+  <p data-i="intro">Probá cómo se vería la carta de tu cafetería o bar: cambiá el color, la tipografía y el fondo, y mirá el resultado en vivo. Después descargá el QR y el cartel para imprimir.</p>
+</section>
+
+<main class="wrap">
+
+<aside id="panel" aria-label="Personalización">
+  <div class="ps">
+    <h2 data-i="s_local">Tu local</h2>
+    <p class="h" data-i="s_local_h">Se ve en vivo en el menú. Si lo dejás vacío, se usa el del ejemplo.</p>
+    <label class="fld"><span data-i="f_name">Nombre</span><input id="inName" maxlength="32" autocomplete="off"></label>
+    <label class="fld"><span data-i="f_tag">Eslogan</span><input id="inTag" maxlength="60" autocomplete="off"></label>
+    <label class="fld"><span data-i="f_city">Ciudad</span><input id="inCity" maxlength="40" autocomplete="off"></label>
+  </div>
+  <div class="ps">
+    <h2 data-i="s_ex">Ejemplo por rubro</h2>
+    <p class="h" data-i="s_ex_h">Al elegir un rubro se carga un estilo sugerido. Después lo cambiás a gusto.</p>
+    <div class="opts two" id="presets"></div>
+  </div>
+  <div class="ps">
+    <h2 data-i="s_color">Color</h2>
+    <div class="sw" id="swatches"></div>
+    <div class="opts two" id="modes" style="margin-top:14px"></div>
+  </div>
+  <div class="ps">
+    <h2 data-i="s_font">Tipografía</h2>
+    <div class="fonts" id="fonts"></div>
+  </div>
+  <div class="ps">
+    <h2 data-i="s_bg">Fondo</h2>
+    <div class="bgs" id="bgs"></div>
+  </div>
+  <div class="ps">
+    <h2 data-i="s_lay">Diseño de la carta</h2>
+    <div class="opts" id="lays"></div>
+    <h2 style="margin-top:16px" data-i="s_r">Bordes</h2>
+    <div class="opts two" id="radii"></div>
+  </div>
+  <div class="acts">
+    <button class="btn" id="btnRand"><i class="fas fa-wand-magic-sparkles"></i><span data-i="b_rand">Sorprendeme</span></button>
+    <button class="btn" id="btnReset"><i class="fas fa-rotate-left"></i><span data-i="b_reset">Empezar de nuevo</span></button>
+  </div>
+</aside>
+
+<section class="stage">
+  <div class="phone"><div class="screen" id="screen"><div class="menu" id="menu"></div></div></div>
+
+  <div class="qrcard" id="qrcard">
+    <h2 data-i="q_h">Código QR de tu menú</h2>
+    <p data-i="q_p">Al escanearlo, el celular abre este mismo menú con tus colores y tu tipografía.</p>
+    <div class="qrbox"><div id="qrsvg" style="width:100%;display:grid;place-items:center"></div><small id="qrcap"></small></div>
+    <p class="tl" id="qrinfo"></p>
+    <label class="fld"><span data-i="q_url">Dirección donde publicarás el menú</span><input id="inUrl" type="url" inputmode="url" autocomplete="off" spellcheck="false"></label>
+    <div class="acts">
+      <button class="btn pri" id="dPoster"><i class="fas fa-file-pdf"></i><span data-i="q_poster">Cartel A4 con QR (PDF)</span></button>
+      <button class="btn" id="dCards"><i class="fas fa-table-cells"></i><span data-i="q_cards">Tarjetas de mesa</span></button>
+      <button class="btn" id="dMenu"><i class="fas fa-book-open"></i><span data-i="q_menu">Carta imprimible</span></button>
+      <button class="btn" id="dPng"><i class="fas fa-image"></i><span>QR PNG</span></button>
+      <button class="btn" id="dSvg"><i class="fas fa-vector-square"></i><span>QR SVG</span></button>
+      <button class="btn" id="bOpen"><i class="fas fa-arrow-up-right-from-square"></i><span data-i="q_open">Ver menú público</span></button>
+      <button class="btn" id="bCopy"><i class="fas fa-link"></i><span data-i="q_copy">Copiar link</span></button>
+    </div>
+    <p class="note" data-i="q_note">El QR apunta a la dirección de arriba. Publicá esta carpeta en GitHub Pages y pegá acá tu dirección real antes de imprimir.</p>
+  </div>
+</section>
+</main>
+
+<footer class="site"><span data-i="foot">Fotos de ejemplo: Pexels (uso libre). Las imágenes son ilustrativas. Todo se arma en tu navegador: nada se sube a ningún servidor.</span></footer>
+
+<button class="fab" id="fab"><i class="fas fa-sliders"></i><span data-i="fab">Personalizar</span></button>
+
+<dialog id="dlg" aria-label="Detalle"></dialog>
+<div class="toast" id="toast" role="status"><i id="ti" class="fas fa-check"></i><span id="tm"></span></div>
+
+<script src="data.js?v=1"></script>
+<script src="qr.js?v=1"></script>
+<script src="script.js?v=1"></script>
+</body>
+</html>
