@@ -5,6 +5,7 @@
 'use strict';
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const PUB=document.documentElement.classList.contains('pub');
+const PUB_CUSTOM=true; // true: en el menú público visto desde un celular aparece el botón "Personalizar" (panel). false: se oculta.
 const RATE=1300; // cotización de ejemplo ARS por USD
 const KEYS=['p','c','t','b','l','r','d','n','g','k','u','i','s','e'];
 const EMO_BGS=['emoji','emojirain'];
@@ -215,18 +216,23 @@ function openItem(ci,ii){
   d.showModal();
 }
 // pestañas: ir a la sección y marcar la activa mientras se desplaza
+const SAT=()=>isWin()?0:59; // zona de la isla dinámica en la preview de escritorio
+const offIn=(el,root)=>{let y=0;while(el&&el!==root){y+=el.offsetTop;el=el.offsetParent}return y};
 function tabsOffset(){return(PUB?0:(matchMedia('(max-width:900px)').matches?54:0))+($('#tabs')?$('#tabs').offsetHeight:0)}
 function goTab(id){
   const sec=$('#sec-'+id);if(!sec)return;
   if(isWin())scrollTo({top:sec.getBoundingClientRect().top+scrollY-tabsOffset()-2,behavior:'smooth'});
-  else $('#screen').scrollTo({top:sec.offsetTop-$('#tabs').offsetHeight-2,behavior:'smooth'});
+  else{const sc=$('#screen');sc.scrollTo({top:offIn(sec,sc)-$('#tabs').offsetHeight-SAT()-2,behavior:'smooth'})}
 }
 let raf=0;
 function trackTabs(){
   cancelAnimationFrame(raf);raf=requestAnimationFrame(()=>{
+    const sb=$('#sbar'),cv=$('.cover');
+    if(sb&&cv&&!isWin())sb.classList.toggle('solid',$('#screen').scrollTop>cv.offsetHeight-80);
     const secs=$$('.sec');if(!secs.length)return;
-    const top=isWin()?tabsOffset()+14:$('#screen').getBoundingClientRect().top+$('#tabs').offsetHeight+14;
-    let cur=secs[0];secs.forEach(s=>{if(s.getBoundingClientRect().top<=top)cur=s});
+    let cur=secs[0];
+    if(isWin()){const top=tabsOffset()+14;secs.forEach(s=>{if(s.getBoundingClientRect().top<=top)cur=s})}
+    else{const sc=$('#screen'),top=sc.scrollTop+$('#tabs').offsetHeight+SAT()+14;secs.forEach(s=>{if(offIn(s,sc)<=top)cur=s})}
     const tabs=$('#tabs');
     $$('.tabs button').forEach(b=>{const on=b.dataset.tab===cur.dataset.sec;if(on&&!b.classList.contains('on'))tabs.scrollTo({left:b.offsetLeft-tabs.clientWidth/2+b.clientWidth/2,behavior:'smooth'});b.classList.toggle('on',on)});
   });
@@ -319,6 +325,9 @@ document.addEventListener('input',e=>{
   else if(id==='inUrl'){try{localStorage.setItem('mq-url',e.target.value)}catch(_){}renderQR()}
 });
 $('#screen').addEventListener('scroll',trackTabs,{passive:true});addEventListener('scroll',trackTabs,{passive:true});addEventListener('resize',trackTabs);
+// la preview de escritorio es un iPhone 14 Pro de 393×852: se achica (zoom) si la ventana es baja
+function fitPhone(){const z=Math.max(.5,Math.min(1,(innerHeight-84)/880));document.documentElement.style.setProperty('--pz',z.toFixed(3))}
+fitPhone();addEventListener('resize',fitPhone);
 $('#btnRand').onclick=()=>{
   const pick=(n,not)=>{let v;do{v=Math.floor(Math.random()*n)}while(v===not&&n>1);return v};
   patch({c:pick(THEMES.length,S.c),t:pick(FONTS.length,S.t),b:pick(BGS.length,S.b),l:pick(3,S.l),d:Math.random()<.4?'d':'l',r:Math.random()<.3?1:0});toast(T('surprise'),'fa-wand-magic-sparkles');
@@ -335,6 +344,7 @@ $('#bCopy').onclick=()=>copy(QRD?QRD.txt:publicURL(),T('link_ok'));
 // ---------- arranque
 (function init(){
   load();
+  if(PUB&&PUB_CUSTOM)document.documentElement.classList.add('pubc');
   buildPanel();
   if(!PUB){let u='';try{u=localStorage.getItem('mq-url')||''}catch(e){}$('#inUrl').value=u||defaultBase()}
   apply();

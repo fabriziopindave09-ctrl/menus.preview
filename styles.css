@@ -94,9 +94,9 @@ img{display:block;max-width:100%}
 :root[data-mode=dark] :is(.menu,.bgs i)[data-bg=paper]::before{mix-blend-mode:screen;opacity:.25}
 .menu[data-r="1"]{--r:4px;--rs:3px}
 
-.cover{position:relative;min-height:250px;padding:18px 18px 22px;display:flex;flex-direction:column;justify-content:flex-end;color:#fff;background-color:var(--st);background-size:cover;background-position:center;isolation:isolate}
+.cover{position:relative;min-height:calc(250px + var(--sat,0px));padding:18px 18px 22px;display:flex;flex-direction:column;justify-content:flex-end;color:#fff;background-color:var(--st);background-size:cover;background-position:center;isolation:isolate}
 .cover::before{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(0,0,0,.18) 0%,rgba(0,0,0,.35) 45%,rgba(8,5,3,.82) 100%)}
-.cvtools{position:absolute;top:14px;right:14px;display:flex;gap:6px}
+.cvtools{position:absolute;top:calc(14px + var(--sat,0px));right:14px;display:flex;gap:6px}
 .cvtools .seg{background:rgba(0,0,0,.4);border-color:rgba(255,255,255,.25);backdrop-filter:blur(6px)}
 .cvtools .seg button{color:#fff;opacity:.8}
 .cvtools .seg button.on{background:#fff;color:#1a1410;opacity:1}
@@ -124,7 +124,7 @@ img{display:block;max-width:100%}
 .flt{display:flex;gap:7px;margin-top:10px;flex-wrap:wrap}
 .flt button{padding:5px 12px;border-radius:999px;border:1px solid var(--line);background:var(--card);font-size:.76rem;font-weight:600;color:var(--mut);transition:.15s}
 .flt button.on{background:var(--tx);color:var(--bg);border-color:var(--tx)}
-.tabs{position:sticky;top:0;z-index:5!important;display:flex;gap:6px;padding:10px 16px;overflow-x:auto;scrollbar-width:none;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.tabs{position:sticky;top:var(--sat,0px);z-index:5!important;display:flex;gap:6px;padding:10px 16px;overflow-x:auto;scrollbar-width:none;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
 .tabs::-webkit-scrollbar{display:none}
 .tabs button{flex:none;padding:7px 14px;border-radius:999px;font-size:.84rem;font-weight:700;color:var(--mut);transition:.15s}
 .tabs button.on{background:var(--st);color:var(--on)}
@@ -341,3 +341,30 @@ dialog .x{position:absolute;top:10px;right:10px;z-index:3;width:36px;height:36px
 .menu[data-sh="2"]{--tsh:2px 2px 0 color-mix(in srgb,var(--st) 60%,transparent)}
 .menu[data-sh="3"]{--tsh:0 0 6px var(--st),0 0 16px color-mix(in srgb,var(--st) 70%,transparent)}
 .menu :is(.cover h1,.cover p,.sec>h2,.promo b,.tx h3,.foot b){text-shadow:var(--tsh,none)}
+
+/* ---------- panel de personalización dentro del visor del celular (?menu=1)
+   El botón "Personalizar" y el panel se muestran también en el menú público cuando se mira desde un celular.
+   Para ocultarlos: poné PUB_CUSTOM=false en script.js. */
+@media (max-width:900px){
+  .pub.pubc #panel{display:block!important}
+  .pub.pubc .fab{display:inline-flex!important}
+  .pub.pubc .foot{padding-bottom:96px}
+}
+
+/* ---------- preview de escritorio: iPhone 14 Pro (pantalla de 393 × 852, isla dinámica)
+   Solo en pantallas anchas y fuera del menú público. --pz lo calcula script.js para que el teléfono entre en la ventana. */
+.isl,.sbar,.hbar{display:none}
+@media (min-width:901px){
+  :root:not(.pub) .phone{zoom:var(--pz,1);width:417px;margin:0 auto;overflow:visible;border:12px solid #0a0a0c;border-radius:67px;background:#0a0a0c;
+    box-shadow:0 0 0 2px #77767c,0 0 0 4px #1b1b1e,var(--shadow)}
+  :root:not(.pub) .phone::before{content:'';position:absolute;left:-17px;top:150px;width:3px;height:56px;border-radius:2px 0 0 2px;background:#4a4a50;box-shadow:0 78px 0 #4a4a50}
+  :root:not(.pub) .phone::after{content:'';position:absolute;right:-17px;top:210px;width:3px;height:92px;border-radius:0 2px 2px 0;background:#4a4a50}
+  :root:not(.pub) .screen{--sat:59px;width:393px;height:852px;border-radius:55px;isolation:isolate}
+  :root:not(.pub) .isl{display:block;position:absolute;z-index:8;top:11px;left:50%;width:126px;height:37px;margin-left:-63px;border-radius:20px;background:#000;pointer-events:none}
+  :root:not(.pub) .isl::after{content:'';position:absolute;right:15px;top:11px;width:15px;height:15px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#2b3050,#0b0d18 48%,#000 72%)}
+  :root:not(.pub) .sbar{display:flex;position:absolute;z-index:7;top:0;left:0;right:0;height:59px;align-items:center;justify-content:space-between;padding:2px 34px 0 52px;border-radius:55px 55px 0 0;
+    color:#fff;font:600 17px/1 -apple-system,BlinkMacSystemFont,'SF Pro Text','DM Sans',system-ui,sans-serif;letter-spacing:-.01em;pointer-events:none;transition:background .2s,color .2s}
+  :root:not(.pub) .sbar .si{display:flex;gap:6px;align-items:center;font-size:15px}
+  :root:not(.pub) .sbar.solid{background:var(--bg);color:var(--tx);box-shadow:0 1px 0 var(--line)}
+  :root:not(.pub) .hbar{display:block;position:absolute;z-index:8;bottom:8px;left:50%;width:134px;height:5px;margin-left:-67px;border-radius:3px;background:var(--tx);opacity:.55;pointer-events:none}
+}

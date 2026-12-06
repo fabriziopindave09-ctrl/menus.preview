@@ -88,7 +88,7 @@
     if(FX.k!=='foco'||!FX.wrap)return;
     const r=FX.wrap.getBoundingClientRect();
     if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)return;
-    FX.tx=e.clientX-r.left;FX.ty=e.clientY-r.top;FX.mvT=performance.now();
+    FX.tx=(e.clientX-r.left)*FX.w/r.width;FX.ty=(e.clientY-r.top)*FX.h/r.height;FX.mvT=performance.now();
     if(still()){FX.x=FX.tx;FX.y=FX.ty;setFoco()}
   }
   document.addEventListener('pointermove',onMove,{passive:true});
