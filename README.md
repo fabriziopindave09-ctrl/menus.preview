@@ -29,7 +29,7 @@ se ajusta color, modo claro/oscuro, tipografía, fondo, diseño de las tarjetas 
 4. Al cambiar `script.js` o `styles.css`, subí el número `?v=` en `index.html`.
 
 ## Vista previa al compartir (og-image)
-`index.html` tiene las etiquetas `og:*` y `twitter:*`. **Cambiá `https://tu-usuario.github.io/menu-digital/` por tu dirección real** en `og:url`, `og:image` y `twitter:image` (tienen que ser direcciones absolutas). Si cambiás la imagen, usá otro nombre de archivo (WhatsApp y Facebook guardan la anterior en caché).
+`index.html` tiene las etiquetas `og:*` y `twitter:*`. **Cambiá `https://fabriziopindave09-ctrl.github.io/menus.preview/` por tu dirección real** en `og:url`, `og:image` y `twitter:image` (tienen que ser direcciones absolutas). Si cambiás la imagen, usá otro nombre de archivo (WhatsApp y Facebook guardan la anterior en caché).
 
 ## Preview de escritorio y visor del celular
 - En escritorio, la preview es un iPhone 14 Pro (393 × 852, isla dinámica). Si la ventana es baja se achica sola.

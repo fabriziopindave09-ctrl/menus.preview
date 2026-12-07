@@ -162,7 +162,7 @@ function updateI18N(){
 }
 
 // ---------- menú
-const isWin=()=>PUB||matchMedia('(max-width:900px)').matches;
+const isWin=()=>PUB; // solo el menú público scrollea con la página; la preview (también en celular) scrollea dentro del teléfono
 const tagHtml=tg=>(tg||'').split(' ').filter(Boolean).map(t=>`<span class="tg ${t}">${esc(L(TAGS[t].es,TAGS[t].en))}</span>`).join('');
 const img=(id,w)=>`<img src="${PX(id,w)}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.classList.add('bad')">`;
 function info(){const P=PRESETS[S.p];return{P,name:S.n.trim()||P.name,tag:S.g.trim()||L(P.tag.es,P.tag.en),city:S.k.trim()||P.city}}
@@ -326,7 +326,7 @@ document.addEventListener('input',e=>{
 });
 $('#screen').addEventListener('scroll',trackTabs,{passive:true});addEventListener('scroll',trackTabs,{passive:true});addEventListener('resize',trackTabs);
 // la preview de escritorio es un iPhone 14 Pro de 393×852: se achica (zoom) si la ventana es baja
-function fitPhone(){const z=Math.max(.5,Math.min(1,(innerHeight-84)/880));document.documentElement.style.setProperty('--pz',z.toFixed(3))}
+function fitPhone(){const z=Math.max(.5,Math.min(1,innerWidth<=900?(Math.min(innerWidth,screen.width||innerWidth)-24)/425:(innerHeight-84)/880));document.documentElement.style.setProperty('--pz',z.toFixed(3))}
 fitPhone();addEventListener('resize',fitPhone);
 $('#btnRand').onclick=()=>{
   const pick=(n,not)=>{let v;do{v=Math.floor(Math.random()*n)}while(v===not&&n>1);return v};
