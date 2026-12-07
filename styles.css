@@ -353,7 +353,7 @@ dialog .x{position:absolute;top:10px;right:10px;z-index:3;width:36px;height:36px
 /* ---------- preview (escritorio y celular): iPhone 14 Pro (pantalla de 393 × 852, isla dinámica)
    Solo en pantallas anchas y fuera del menú público. --pz lo calcula script.js para que el teléfono entre en la ventana. */
 .isl,.sbar,.hbar{display:none}
-  :root:not(.pub) .phone{zoom:var(--pz,1);width:417px;margin:0 auto;overflow:visible;border:12px solid #0a0a0c;border-radius:67px;background:#0a0a0c;
+  :root:not(.pub) .phone{transform:scale(var(--pz,1));transform-origin:top center;width:417px;margin:0 calc((100% - 417px)/2) calc(876px*(var(--pz,1) - 1) + 10px);overflow:visible;border:12px solid #0a0a0c;border-radius:67px;background:#0a0a0c;
     box-shadow:0 0 0 2px #77767c,0 0 0 4px #1b1b1e,var(--shadow)}
   :root:not(.pub) .phone::before{content:'';position:absolute;left:-17px;top:150px;width:3px;height:56px;border-radius:2px 0 0 2px;background:#4a4a50;box-shadow:0 78px 0 #4a4a50}
   :root:not(.pub) .phone::after{content:'';position:absolute;right:-17px;top:210px;width:3px;height:92px;border-radius:0 2px 2px 0;background:#4a4a50}
@@ -367,4 +367,5 @@ dialog .x{position:absolute;top:10px;right:10px;z-index:3;width:36px;height:36px
   :root:not(.pub) .hbar{display:block;position:absolute;z-index:8;bottom:8px;left:50%;width:134px;height:5px;margin-left:-67px;border-radius:3px;background:var(--tx);opacity:.55;pointer-events:none}
 
 /* en celular el teléfono se achica al ancho de la pantalla y el menú scrollea por dentro */
-@media (max-width:900px){:root:not(.pub){--pz:.85}:root:not(.pub) .phone{position:relative;margin:0 auto 4px}}
+@media (max-width:900px){:root:not(.pub){--pz:.85}:root:not(.pub) .phone{position:relative}:root:not(.pub) .wrap{overflow-x:clip}:root:not(.pub) .qrcard{margin-top:26px;position:relative;z-index:0}}
+@media (max-width:520px){.brand span[data-i]{display:none}}
